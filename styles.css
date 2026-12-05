@@ -415,16 +415,6 @@ button.btn {
   font: inherit;
 }
 
-footer {
-  margin-top: 56px;
-  padding: 28px 0 44px;
-  border-top: 1px solid var(--line);
-  color: var(--ink-faint);
-  font-size: 0.85rem;
-}
-
-footer p { margin: 0; }
-
 .miss {
   min-height: 70vh;
   display: grid;
