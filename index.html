@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#06070a">
+  <meta name="theme-color" content="#000000">
   <title>Yusen Han</title>
   <meta name="description" content="Yusen Han is a high school student in Beijing who builds cross-platform .NET MAUI apps, including the AiCoder chat client.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <div class="wrap">
@@ -22,6 +22,7 @@
         <a href="#notes">Notes</a>
         <a href="#contact">Contact</a>
       </nav>
+      <a class="btn primary cta" href="https://github.com/yusen-han">GitHub ↗</a>
     </header>
 
     <main>
@@ -74,16 +75,19 @@
         <h2>Selected work</h2>
         <div class="grid">
           <article class="card">
+            <div class="thumb thumb-a" aria-hidden="true"></div>
             <span class="tag">Public</span>
             <h3><a href="https://github.com/yusen-han/AiCoder">AiCoder</a></h3>
             <p>A .NET MAUI chat client for Ollama, OpenAI, and other OpenAI-compatible providers. Sessions stay on the device. You can attach images and files, dictate a message, and let the model read, edit, and search files or run PowerShell after you approve it.</p>
           </article>
           <article class="card">
+            <div class="thumb thumb-b" aria-hidden="true"></div>
             <span class="tag">In progress</span>
             <h3>Terrain discovery</h3>
             <p>A terrain discovery game in .NET MAUI. It runs on Windows 10 and 11 and on Android. iOS and macOS are still in progress.</p>
           </article>
           <article class="card">
+            <div class="thumb thumb-c" aria-hidden="true"></div>
             <span class="tag">This site</span>
             <h3>A small home on the web</h3>
             <p>Static pages served from IIS on my machine and published with GitHub Pages. No framework, just HTML, CSS, and a config file.</p>
