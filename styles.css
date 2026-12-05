@@ -37,10 +37,10 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(58% 52% at 14% -4%, rgba(139, 124, 255, 0.28) 0%, rgba(139, 124, 255, 0) 68%),
-    radial-gradient(52% 48% at 88% 2%, rgba(160, 92, 230, 0.23) 0%, rgba(160, 92, 230, 0) 70%),
-    radial-gradient(58% 54% at -6% 88%, rgba(255, 122, 61, 0.15) 0%, rgba(255, 122, 61, 0) 66%),
-    radial-gradient(62% 58% at 94% 96%, rgba(79, 125, 255, 0.19) 0%, rgba(79, 125, 255, 0) 68%);
+    radial-gradient(58% 52% at 14% -4%, rgba(139, 124, 255, 0.42) 0%, rgba(139, 124, 255, 0) 68%),
+    radial-gradient(52% 48% at 88% 2%, rgba(160, 92, 230, 0.345) 0%, rgba(160, 92, 230, 0) 70%),
+    radial-gradient(58% 54% at -6% 88%, rgba(255, 122, 61, 0.225) 0%, rgba(255, 122, 61, 0) 66%),
+    radial-gradient(62% 58% at 94% 96%, rgba(79, 125, 255, 0.285) 0%, rgba(79, 125, 255, 0) 68%);
 }
 
 img { max-width: 100%; display: block; }
