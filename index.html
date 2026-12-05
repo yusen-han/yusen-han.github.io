@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal site</title>
+  <meta name="description" content="A personal website: work, notes, and a way to get in touch.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560&family=Outfit:wght@400;560&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="mark" href="/">Home</a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#notes">Notes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Hello, I’m glad you’re here.</h1>
+          <p class="lede">This is my personal site. I use it for things I make, short notes, and a direct way to write to me. Replace this introduction with your name and a sentence about what you do.</p>
+          <div class="actions">
+            <a class="btn primary" href="#contact">Write to me</a>
+            <a class="btn ghost" href="#work">See recent work</a>
+          </div>
+        </div>
+        <aside class="portrait" aria-label="Now">
+          <span>Right now</span>
+          <strong>Building quietly, shipping in public.</strong>
+          <span>Edit this card in index.html whenever the season changes.</span>
+        </aside>
+      </section>
+
+      <section id="work">
+        <h2>Selected work</h2>
+        <div class="grid">
+          <article class="card">
+            <span class="tag">Project</span>
+            <h3>First project</h3>
+            <p>A short description of something you built, who it was for, and what changed because of it.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Project</span>
+            <h3>Second project</h3>
+            <p>Another piece of work. Keep the title concrete and the paragraph to two or three sentences.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Writing</span>
+            <h3>A longer piece</h3>
+            <p>Link this card to an essay or case study when you have one. The layout already has room for three highlights.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="notes">
+        <h2>Notes</h2>
+        <div class="notes">
+          <a href="#notes">
+            <time datetime="2026-12-03">Dec 3, 2026</time>
+            <span>The site is live on this machine</span>
+            <span>Note</span>
+          </a>
+          <a href="#notes">
+            <time datetime="2026-12-01">Dec 1, 2026</time>
+            <span>A place for shorter updates</span>
+            <span>Note</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p class="lede">Send a note. The form opens your email app addressed to the inbox in the page script. Change that address before you share the site.</p>
+        <form id="note">
+          <label>Name
+            <input name="name" required autocomplete="name">
+          </label>
+          <label>Email
+            <input name="email" type="email" required autocomplete="email">
+          </label>
+          <label>Message
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Personal site · served from this folder</p>
+    </footer>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>
