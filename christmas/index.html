@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>Merry Christmas · Yusen Han</title>
+  <meta name="description" content="A small 3D Christmas tree grown from light, drawn with three.js by Yusen Han.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=6">
+  <style>
+    body { overflow-x: hidden; }
+
+    .scene-wrap {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      min-height: 620px;
+      overflow: hidden;
+    }
+
+    #tree {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .tree-nav {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px clamp(20px, 4vw, 48px);
+      pointer-events: none;
+    }
+
+    .tree-nav a { pointer-events: auto; }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back:hover {
+      background: var(--panel-2);
+      border-color: #5a5a5a;
+    }
+
+    .tree-copy {
+      position: absolute;
+      z-index: 2;
+      top: 84px;
+      left: clamp(20px, 4vw, 48px);
+      right: clamp(20px, 4vw, 48px);
+      max-width: 34rem;
+      pointer-events: none;
+      text-shadow: 0 2px 28px rgba(0, 0, 0, 0.85);
+    }
+
+    .tree-copy .tag {
+      color: #ffd98a;
+      letter-spacing: 0.12em;
+    }
+
+    .tree-copy h1 {
+      font-size: clamp(2rem, 4.8vw, 3rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin: 8px 0 12px;
+    }
+
+    .tree-copy .lede {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin: 0;
+      max-width: 24rem;
+      color: #c9c9c9;
+    }
+
+    .hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+    }
+
+    @media (min-width: 1160px) and (min-aspect-ratio: 5/4) {
+      .tree-copy {
+        top: 50%;
+        right: auto;
+        transform: translateY(-50%);
+        max-width: min(360px, 40vw);
+      }
+      .tree-copy h1 {
+        font-size: clamp(2.3rem, 4.6vw, 4rem);
+        line-height: 1;
+        margin: 12px 0 16px;
+      }
+      .tree-copy .lede {
+        font-size: 1rem;
+        max-width: 21rem;
+      }
+      .hint { margin-top: 20px; }
+    }
+
+    .hint::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffd98a;
+      box-shadow: 0 0 10px rgba(255, 217, 138, 0.9);
+    }
+
+    .scene-note {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      bottom: 64px;
+      transform: translateX(-50%);
+      margin: 0;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.6);
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .tree-foot {
+      position: absolute;
+      z-index: 2;
+      left: clamp(20px, 4vw, 48px);
+      right: clamp(20px, 4vw, 48px);
+      bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+      pointer-events: none;
+    }
+
+    @media (max-width: 760px) {
+      .tree-copy {
+        top: 80px;
+        left: 20px;
+        right: 20px;
+      }
+      .tree-copy h1 { font-size: clamp(2rem, 9vw, 2.5rem); margin: 8px 0 10px; }
+      .tree-copy .lede { max-width: 24rem; font-size: 0.92rem; }
+      .hint { margin-top: 12px; }
+      .tree-foot { font-size: 0.72rem; }
+    }
+
+    @media (max-height: 720px) and (max-aspect-ratio: 5/4) {
+      .tree-copy .lede,
+      .tree-copy .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene-wrap">
+    <canvas id="tree" aria-label="A rotating 3D Christmas tree decorated with glowing lights, a gold star, gifts, and falling snow"></canvas>
+
+    <header class="tree-nav">
+      <a class="mark" href="../">Yusen Han</a>
+      <a class="back" href="../">← Back to site</a>
+    </header>
+
+    <div class="tree-copy">
+      <p class="tag">Christmas 2026</p>
+      <h1>Merry Christmas.</h1>
+      <p class="lede">A little tree grown from light, drawn in 3D with three.js. A star on top, gifts below, and snow that keeps falling.</p>
+      <span class="hint">Drag to spin the tree</span>
+    </div>
+
+    <p class="scene-note" id="scene-note" hidden>3D graphics could not load in this browser. The rest of the page still works.</p>
+
+    <footer class="tree-foot">
+      <span>Yusen Han · Christmas 2026</span>
+      <span>Built with three.js</span>
+    </footer>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module">
+    import('./tree.js').catch((err) => {
+      console.error(err);
+      const note = document.getElementById('scene-note');
+      if (note) note.hidden = false;
+    });
+  </script>
+</body>
+</html>
